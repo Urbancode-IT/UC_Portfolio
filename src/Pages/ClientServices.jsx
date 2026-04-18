@@ -63,10 +63,7 @@ const ClientServices = () => {
     <section className="client-services" id="services">
       <div className="services-container">
         <div className="services-header">
-          <div className="services-badge">
-            <span className="services-line" />
-            OUR VISION FOR YOU
-          </div>
+
           <h2>What We Will Do for Clients</h2>
           <p className="services-desc">
             A strategic roadmap of how Urbancode Edutech plans to build, train, and innovate alongside every client.

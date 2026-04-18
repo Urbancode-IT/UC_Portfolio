@@ -78,7 +78,7 @@
 .progress-bar {
   width: 30%;
   height: 100%;
-  background: #16a34a;
+  background: var(--brand-green);
   border-radius: 2px;
 }
 
@@ -131,7 +131,7 @@
 }
 
 .student-stars {
-  color: #16a34a;
+  color: var(--brand-green);
   font-size: 18px;
   margin-bottom: 30px;
 }
@@ -186,7 +186,7 @@
 .testimonial-avatar {
   width: 44px;
   height: 44px;
-  background: #22c55e;
+  background: var(--brand-green);
   color: #fff;
   border-radius: 50%;
   display: flex;
@@ -232,9 +232,9 @@
 }
 
 .slider-arrow:hover {
-  background: #22c55e;
+  background: var(--brand-green);
   color: #fff;
-  border-color: #22c55e;
+  border-color: var(--brand-green);
   transform: scale(1.1);
 }
 
@@ -254,7 +254,7 @@
 
 .slider-dot.active {
   width: 24px;
-  background: #22c55e;
+  background: var(--brand-green);
 }
 
 /* Responsive */

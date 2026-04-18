@@ -27,11 +27,7 @@ const Milestones = () => {
         <div className="content-wrapper">
           {/* Milestones Section */}
           <section id="achievements" className="milestones-section">
-            <div className="by-the-numbers">
-              <span className="line"></span>
-              <span className="text">BY THE NUMBERS</span>
-              <span className="line"></span>
-            </div>
+
             <h2 className="milestones-title">Our Milestones</h2>
             <p className="milestones-subtitle">5 years of excellence in training, building, and delivering results.</p>
             

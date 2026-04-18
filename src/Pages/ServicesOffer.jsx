@@ -54,10 +54,7 @@ const ServicesOffer = () => {
     <section className="services-offer" id="services-offer">
       <div className="offer-container">
         <div className="offer-header">
-          <div className="offer-badge">
-            <span className="offer-line" />
-            WHAT WE OFFER
-          </div>
+
           <h2>Services for Clients</h2>
           <p className="offer-desc">
             Whether you need a digital product built or your team upskilled — we deliver excellence every time.

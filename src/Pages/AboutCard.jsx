@@ -4,8 +4,16 @@ import "./AboutCard.css";
 function AboutCard({ icon, iconBg, title, desc, index }) {
   return (
     <div className="about-card" style={{ ["--accent"]: iconBg }}>
+      {/* Animated Wire Border */}
+      <div className="about-card__wire" aria-hidden="true"></div>
+
       <div className="about-card__badge" aria-hidden="true">
         {String(index).padStart(2, "0")}
+        {/* Hanging Tag */}
+        <div className="about-card__hanging-tag">
+          <div className="hanging-tag-string"></div>
+          <div className="hanging-tag-body">✨</div>
+        </div>
       </div>
 
       <div className="about-card__icon" style={{ background: iconBg }}>

@@ -1,26 +1,35 @@
 
-import aboutImg from '../assets/avatar2.jpeg'; 
+import heroImg from '../assets/hero.png.jpeg';
 
 const aboutData = {
-  topSection: {
-    heading: "About Us",
-    description: "Urbancode Edutech Solutions Pvt. Ltd. is a premier skill development and technology training provider, dedicated to shaping future-ready professionals. We specialize in Full Stack Development, Cloud Computing, Data Analytics, Artificial Intelligence, Machine Learning, Cybersecurity, Digital Marketing, and Automation Testing. At Urbancode, we believe in empowering students and professionals with cutting-edge skills, placement assistance, and career guidance, enabling them to thrive in today's fast-evolving digital landscape.",
-    image: aboutImg
+  mainSection: {
+    title: "We are people who are invested in your",
+    accent: "development.",
+    description: "Urbancode Edutech Solutions is a premier skill development and technology training provider. We believe in empowering students and professionals with cutting-edge skills, enabling them to thrive in today's digital landscape.",
+    cta: "Learn More"
   },
-  missionVision: [
+  // Data for the 3 floating/tilted cards on the right
+  focusPoints: [
     {
-      id: "mission",
-      title: "Our Mission",
-      desc: "To bridge the gap between traditional education and industry requirements by providing hands-on, project-based training that empowers students to launch successful IT careers.",
-      icon: "🎯",
-      color: "#16a34a"
+      id: 1,
+      title: "Expert Mentors",
+      subtitle: "Industry Leaders",
+      image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=400",
+      delay: 0
     },
     {
-      id: "vision",
-      title: "Our Vision",
-      desc: "To be the global leader in tech education, creating a community of 10,000+ skilled professionals who drive innovation and excellence in the digital world.",
-      icon: "👁️",
-      color: "#22c55e"
+      id: 2,
+      name: "Hands-on Projects",
+      subtitle: "Real-world Experience",
+      image: heroImg,
+      delay: 0.2
+    },
+    {
+      id: 3,
+      name: "Placement Support",
+      subtitle: "Career Guidance",
+      image: "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&q=80&w=400",
+      delay: 0.4
     }
   ]
 };

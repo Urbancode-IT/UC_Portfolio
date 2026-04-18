@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500;600;700&display=swap');
+
 
 /* ══════════════════════════════
    RESET
@@ -20,14 +20,15 @@
 :root[data-theme="light"] {
   --bg:           #f0faf4;
   --nav-bg:       rgba(240, 250, 244, 0.92);
-  --nav-border:   rgba(26, 122, 60, 0.12);
-  --grid-color:   rgba(26, 122, 60, 0.05);
-  --neon:         #1a7a3c;
+  --nav-border:   rgba(27, 122, 54, 0.12);
+  --grid-color:   rgba(27, 122, 54, 0.05);
+  --neon:         var(--brand-green);
   --neon3:        #2ecc71;
   --purple:       #7c3aed;
   --card-bg:      #ffffff;
   --card-border:  rgba(26, 122, 60, 0.18);
   --text:         #0d1f14;
+  --text-h:        #000000; /* Added explicit black for headings */
   --text2:        rgba(13, 31, 20, 0.6);
   --muted:        #6b8f76;
   --badge-bg:     #ffffff;
@@ -39,25 +40,26 @@
   --scanline:     transparent;
   --fc-text:      rgba(13, 31, 20, 0.5);
   --fb-bg:        #ffffff;
-  --nr:           26;
+  --nr:           27;
   --ng:           122;
-  --nb:           60;
+  --nb:           54;
 }
 
 /* DARK MODE */
 :root[data-theme="dark"] {
   --bg:           #060d0a;
   --nav-bg:       rgba(6, 13, 10, 0.92);
-  --nav-border:   rgba(0, 255, 127, 0.12);
-  --grid-color:   rgba(0, 255, 127, 0.04);
-  --neon:         #00ff7f;
+  --nav-border:   rgba(27, 122, 54, 0.12);
+  --grid-color:   rgba(27, 122, 54, 0.04);
+  --neon:         var(--brand-green);
   --neon3:        #00ffc8;
   --purple:       #b44fff;
   --card-bg:      #0f1f16;
-  --card-border:  rgba(0, 255, 127, 0.22);
-  --text:         #e0ffe8;
-  --text2:        rgba(224, 255, 232, 0.6);
-  --muted:        #4a7a58;
+  --card-border:  rgba(27, 122, 54, 0.22);
+  --text:         #ffffff;
+  --text-h:        #ffffff; /* Explicit white for dark mode */
+  --text2:        #cbd5e1;
+  --muted:        #94a3b8;
   --badge-bg:     rgba(0, 255, 127, 0.07);
   --badge-border: rgba(0, 255, 127, 0.3);
   --pill-bg:      rgba(0, 255, 127, 0.12);
@@ -67,9 +69,9 @@
   --scanline:     rgba(0, 0, 0, 0.05);
   --fc-text:      rgba(224, 255, 232, 0.55);
   --fb-bg:        rgba(0, 0, 0, 0.8);
-  --nr:           0;
-  --ng:           255;
-  --nb:           127;
+  --nr:           27;
+  --ng:           122;
+  --nb:           54;
 }
 
 /* ══════════════════════════════
@@ -81,7 +83,6 @@
   color: var(--text);
   overflow-x: hidden;
   min-height: 100vh;
-  cursor: none;
   transition: background var(--trans), color var(--trans);
   position: relative;
 }
@@ -100,41 +101,6 @@
     var(--scanline) 3px, var(--scanline) 4px
   );
   transition: background var(--trans);
-}
-
-/* ══════════════════════════════
-   CUSTOM CURSOR
-══════════════════════════════ */
-.cursor-dot {
-  position: fixed;
-  width: 11px;
-  height: 11px;
-  border-radius: 50%;
-  background: var(--neon);
-  pointer-events: none;
-  z-index: 99999;
-  transform: translate(-50%, -50%);
-  box-shadow: 0 0 10px var(--neon), 0 0 22px var(--neon);
-  transition: background 0.3s, box-shadow 0.3s;
-}
-
-.cursor-ring {
-  position: fixed;
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  border: 1.5px solid var(--neon);
-  opacity: 0.5;
-  pointer-events: none;
-  z-index: 99998;
-  transform: translate(-50%, -50%);
-  transition: border-color 0.3s;
-  animation: ringBreath 2.5s ease-in-out infinite;
-}
-
-@keyframes ringBreath {
-  0%, 100% { opacity: 0.35; transform: translate(-50%, -50%) scale(1); }
-  50%       { opacity: 0.7;  transform: translate(-50%, -50%) scale(1.1); }
 }
 
 /* ── HEADER ── */
@@ -190,6 +156,11 @@
   object-fit: contain;
 }
 
+:root[data-theme="dark"] .header-logo-img {
+  filter: invert(1) hue-rotate(180deg);
+  opacity: 0.9;
+}
+
 .nav {
   display: flex;
   gap: 26px;
@@ -208,7 +179,7 @@
 }
 
 .nav-link:hover {
-  color: #16a34a;
+  color: var(--brand-green);
 }
 
 .header-actions {
@@ -249,7 +220,7 @@
 }
 
 .btn-contact {
-  background: #16a34a; /* Updated to Urbancode brand green */
+  background: var(--brand-green); /* Updated to Urbancode brand green */
   color: #fff;
   border: none;
   padding: 12px 28px;
@@ -258,13 +229,14 @@
   font-size: 14px;
   cursor: pointer;
   transition: all 0.3s ease;
-  box-shadow: 0 4px 12px rgba(22, 163, 74, 0.2);
+  box-shadow: 0 4px 12px rgba(27, 122, 54, 0.2);
 }
 
 .btn-contact:hover {
   transform: translateY(-2px);
-  background: #148b3f; /* Slightly darker for hover */
-  box-shadow: 0 6px 16px rgba(22, 163, 74, 0.3);
+  background: var(--brand-green);
+  filter: brightness(1.1); /* Slightly brighter for hover */
+  box-shadow: 0 6px 16px rgba(27, 122, 54, 0.3);
 }
 
 .toggle-thumb {
@@ -431,10 +403,10 @@
 /* ── TYPOGRAPHY ── */
 .hero-title {
   font-family: var(--heading);
-  font-size: 32px; /* Standardized as per second image request */
+  font-size: 42px; /* Standardized as per Services section */
   line-height: 1.2;
-  color: #212529; /* Standardized heading color */
-  font-weight: 800;
+  color: var(--text-h); /* Standardized heading color */
+  font-weight: 600;
   opacity: 0;
   margin: 0 0 8px; /* Standardized heading margin */
   animation: slideUp 0.85s 0.18s cubic-bezier(0.22, 1, 0.36, 1) forwards;
@@ -442,18 +414,34 @@
   letter-spacing: -0.02em;
 }
 
-.pill-word {
-  font-style: normal; /* Removed italic */
-  background: transparent; /* Removed pill background */
+/* New specific styles from screenshot */
+.fw-bold {
+  font-weight: 700 !important;
+}
+
+.fs25rem {
+  font-size: 42px !important;
+}
+
+.animated-title {
+  /* Match the font family and animation style from screenshot */
+  font-family: 'Inter', sans-serif;
   color: var(--neon);
-  border: none; /* Removed border */
+}
+
+
+.pill-word {
+  font-style: normal;
+  background: transparent;
+  color: var(--text-h);
+  border: none;
   padding: 0;
   border-radius: 0;
   display: inline;
   box-shadow: none;
   transition: var(--trans);
-  font-weight: 900; /* Extra bold as requested */
-  animation: skillsPulse 2s infinite ease-in-out;
+  font-weight: 600;
+  animation: none;
 }
 
 @keyframes skillsPulse {
@@ -467,11 +455,10 @@
    TYPEWRITER
 ══════════════════════════════ */
 .typewriter-row {
-  font-size: clamp(38px, 4.6vw, 66px);
+  /* Remove fixed font-size here to allow fs25rem to take over */
   line-height: 1.1;
   margin-top: 0;
   margin-bottom: 10px;
-  font-weight: 800;
   opacity: 0;
   display: flex; /* Force flex to keep items on one line */
   align-items: baseline;
@@ -479,6 +466,7 @@
   animation: slideUp 0.85s 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   letter-spacing: -0.02em;
 }
+
 
 .tw-text {
   color: var(--neon);
@@ -511,7 +499,7 @@
 .hero-desc {
   font-family: var(--sans);
   font-size: 16px; /* Standardized as per first image request */
-  color: #212529BF; /* Standardized content color */
+  color: var(--text); /* Standardized content color */
   line-height: 1.7;
   max-width: 580px;
   margin: 16px 0; /* Standardized content margin */
@@ -540,7 +528,7 @@
   border-radius: 100px;
   font-size: 14px;
   font-weight: 600;
-  cursor: none;
+  cursor: pointer;
   box-shadow: 0 0 24px rgba(var(--nr), var(--ng), var(--nb), 0.5);
   transition: var(--trans);
   position: relative;
@@ -561,7 +549,7 @@
   padding: 12px 28px;
   border-radius: 100px;
   font-size: 14px;
-  cursor: none;
+  cursor: pointer;
   transition: var(--trans);
 }
 
@@ -583,11 +571,16 @@
   animation: slideUp 0.85s 0.68s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-.avatars { display: flex; }
+.avatars {
+  display: flex;
+  align-items: center;
+  margin-right: 14px;
+  perspective: 1000px;
+}
 
 .avatar {
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   border: 2px solid #fff;
   background: #f1f5f9;
@@ -598,8 +591,19 @@
   font-weight: 700;
   color: #1a7a3c;
   margin-left: -12px;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
   overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  transition: all 0.4s ease;
+  transform: rotateY(-15deg) rotateX(10deg); /* Slanted avatars */
+}
+
+.avatar:first-child {
+  margin-left: 0;
+}
+
+.avatar:hover {
+  transform: scale(1.15) rotateY(0deg) rotateX(0deg);
+  z-index: 10;
 }
 
 .avatar img {
@@ -609,16 +613,18 @@
 }
 
 .avatar.plus {
-  background: #1a7a3c;
+  background: var(--neon);
   color: #fff;
-  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 14px;
+  border-color: var(--neon);
 }
 
-.avatars:hover .avatar { margin-left: -2px; }
-.avatar:first-child     { margin-left: 0; }
-
-.avatar-text        { font-size: 12px; color: var(--muted); transition: color var(--trans); }
-.avatar-text strong { color: var(--neon); font-weight: 600; transition: color var(--trans); }
+.avatar-text        { font-size: 12px; color: var(--text); transition: color var(--trans); }
+.avatar-text strong { color: var(--text-h); font-weight: 600; transition: color var(--trans); }
 
 .heart-icon {
   font-size: 14px;
@@ -737,7 +743,7 @@
   border-radius: 2px;
   background: rgba(var(--nr), var(--ng), var(--nb), 0.2);
   border: none;
-  cursor: none;
+  cursor: pointer;
   transition: background 0.3s, box-shadow 0.3s, width 0.3s;
 }
 
@@ -797,11 +803,11 @@
 }
 
 .card-number {
-  font-family: 'Instrument Serif', serif;
-  font-size: 40px;
+  font-family: var(--heading);
+  font-size: 32px;
   color: var(--neon);
-  font-weight: 400;
-  line-height: 1;
+  font-weight: 800;
+  line-height: 1.2;
   text-shadow: 0 0 16px rgba(var(--nr), var(--ng), var(--nb), 0.5);
   transition: color var(--trans);
 }
@@ -871,7 +877,6 @@
   opacity: 0;
   animation: slideUp 1s 1.5s ease forwards;
   z-index: 5;
-  cursor: none;
 }
 
 .scroll-line {
@@ -896,16 +901,8 @@
 }
 
 /* ══════════════════════════════
-   CLICK RIPPLE
+   CLICK RIPPLE (Removed)
 ══════════════════════════════ */
-.ripple {
-  position: fixed;
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 9999;
-  border: 1.5px solid rgba(var(--nr), var(--ng), var(--nb), 0.6);
-  animation: rippleOut 0.65s ease-out forwards;
-}
 
 @keyframes rippleOut {
   0%   { width: 0;    height: 0;    opacity: 0.8; transform: translate(-50%, -50%); }

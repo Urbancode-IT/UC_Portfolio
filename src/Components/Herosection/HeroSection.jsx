@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import "./HeroSection.css";
-import avatar1 from "../assets/avatar1.jpeg";
-import avatar3 from "../assets/avatar3.jpeg";
-import avatar4 from "../assets/avatar4.jpeg";
+import avatar1 from "../../assets/avatar1.jpeg";
+import avatar3 from "../../assets/avatar3.jpeg";
+import avatar4 from "../../assets/avatar4.jpeg";
 
 const NAV_LINKS   = ["About", "Projects", "Achievements", "Courses", "Success"];
 const TW_WORDS    = ["Master MERN Stack."];
@@ -12,14 +12,10 @@ const ANGLES      = [0, 90, 180, 270];
 
 export default function HeroSection() {
 
-  const [curPos,   setCurPos]   = useState({ x: -100, y: -100 });
-  const [ringPos,  setRingPos]  = useState({ x: -100, y: -100 });
   const [twText,   setTwText]   = useState("");
   const [cubeIdx,  setCubeIdx]  = useState(0);
-  const [ripples,  setRipples]  = useState([]);
 
   const canvasRef    = useRef(null);
-  const ringRef      = useRef({ x: -100, y: -100 });
   const mouseRef     = useRef({ x: 0, y: 0 });
   const cubeWrapRef  = useRef(null);
   const cubeSceneRef = useRef(null);
@@ -31,35 +27,11 @@ export default function HeroSection() {
   useEffect(() => {
     const onMove = (e) => {
       mouseRef.current = { x: e.clientX, y: e.clientY };
-      setCurPos({ x: e.clientX, y: e.clientY });
     };
     window.addEventListener("mousemove", onMove);
-
-    let raf;
-    const loop = () => {
-      ringRef.current.x += (mouseRef.current.x - ringRef.current.x) * 0.14;
-      ringRef.current.y += (mouseRef.current.y - ringRef.current.y) * 0.14;
-      setRingPos({ x: ringRef.current.x, y: ringRef.current.y });
-      raf = requestAnimationFrame(loop);
-    };
-    loop();
-
-    return () => {
-      window.removeEventListener("mousemove", onMove);
-      cancelAnimationFrame(raf);
-    };
+    return () => window.removeEventListener("mousemove", onMove);
   }, []);
 
-  /* ── CLICK RIPPLE ── */
-  useEffect(() => {
-    const fn = (e) => {
-      const id = Date.now();
-      setRipples(r => [...r, { id, x: e.clientX, y: e.clientY }]);
-      setTimeout(() => setRipples(r => r.filter(x => x.id !== id)), 700);
-    };
-    window.addEventListener("click", fn);
-    return () => window.removeEventListener("click", fn);
-  }, []);
 
   /* ── PARTICLES ── */
   useEffect(() => {
@@ -233,19 +205,10 @@ export default function HeroSection() {
   return (
     <div className="hero-root">
 
-      {/* ════════ CURSOR ════════ */}
-      <div className="custom-cursor" style={{ left: curPos.x, top: curPos.y }} />
-      <div className="cursor-ring"   style={{ left: ringPos.x, top: ringPos.y }} />
-
-      {/* Click ripples */}
-      {ripples.map(r => (
-        <div key={r.id} className="ripple" style={{ left: r.x, top: r.y }} />
-      ))}
 
 
       {/* ════════ HERO ════════ */}
       <section className="hero-section">
-        portfolio.uc/portfolio.uc/portfolio.UC/public/hero.mp4.mp4
 
         {/* Particles */}
         <canvas ref={canvasRef} className="particles-canvas" />
@@ -258,10 +221,6 @@ export default function HeroSection() {
         {/* ── LEFT ── */}
         <div className="hero-left">
 
-          {/* Trusted badge */}
-          <div className="trusted-badge">
-            <span className="badge-text">Trusted IT Training · Chennai</span>
-          </div>
 
           {/* Headline */}
           <h1 className="hero-title">
@@ -269,10 +228,11 @@ export default function HeroSection() {
           </h1>
 
           {/* Typewriter */}
-          <div className="typewriter-row">
+          <div className="typewriter-row fw-bold fs25rem animated-title">
             <span className="tw-text">{twText}</span>
             <span className="tw-cursor" />
           </div>
+
 
           {/* Description */}
           <p className="hero-desc">
@@ -283,7 +243,6 @@ export default function HeroSection() {
 
           {/* CTA buttons */}
           <div className="cta-row">
-            <button className="btn-primary"><span>Get Started</span></button>
             <button className="btn-outline" onClick={() => {
               const projectsSection = document.getElementById("projects");
               if (projectsSection) {

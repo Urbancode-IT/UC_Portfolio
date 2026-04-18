@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { MapPin, Navigation, Building2, ReceiptText } from "lucide-react";
+import { motion } from "framer-motion";
 import "./ContactSection.css";
 
 const BRANCHES = {
@@ -25,275 +26,35 @@ const ContactSection = () => {
       <div className="contact__orb orb-2"></div>
       
       <div className="contact__container">
-        {/* Header with Phone Mockup */}
-        <div className="contact__hero">
-          <div className="contact__hero-left">
-            <div className="phone-mockup">
-              <div className="phone-screen">
-                <div className="phone-header">
-                  <span className="phone-logo">UC</span>
-                  <div className="phone-menu"><span></span><span></span></div>
-                </div>
-                <div className="phone-content-wrapper">
-                  <div className="phone-content">
-                    {/* First Set of Cards */}
-                    <div className="phone-card dark">
-                      <div className="phone-card-top">
-                        <span className="phone-emoji">🚀</span>
-                      </div>
-                      <span className="phone-tag green">LATEST UPDATE</span>
-                      <h4 className="phone-card-title">New MERN Stack Batch Starting!</h4>
-                      <div className="phone-card-stats">
-                        <div className="stat-item">
-                          <span className="stat-num">25+</span>
-                          <span className="stat-desc">Joined</span>
-                        </div>
-                        <div className="stat-item">
-                          <span className="stat-num">Live</span>
-                          <span className="stat-desc">Status</span>
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="phone-card dark">
-                      <div className="phone-card-top">
-                        <span className="phone-emoji">🎨</span>
-                      </div>
-                      <span className="phone-tag green">WORKSHOP</span>
-                      <h4 className="phone-card-title">Free UI/UX Design Workshop</h4>
-                      <div className="phone-card-stats">
-                        <div className="stat-item">
-                          <span className="stat-num">500+</span>
-                          <span className="stat-desc">Joined</span>
-                        </div>
-                        <div className="stat-item">
-                          <span className="stat-num">Register</span>
-                          <span className="stat-desc">Status</span>
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="phone-card dark main-card">
-                      <div className="phone-card-header">
-                        <span className="phone-tag green">📱 APP DEV</span>
-                        <div className="phone-avatar">
-                          <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=student1" alt="student" />
-                        </div>
-                      </div>
-                      <h4 className="phone-card-title">Mobile Apps <br/><span className="text-green">Built with Flutter</span></h4>
-                      <div className="phone-card-stats">
-                        <div className="stat-item">
-                          <span className="stat-num">10+</span>
-                          <span className="stat-desc">DELIVERED</span>
-                        </div>
-                        <div className="stat-item">
-                          <span className="stat-num">Android/iOS</span>
-                          <span className="stat-desc">PLATFORMS</span>
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="phone-card dark">
-                      <div className="phone-card-top">
-                        <span className="phone-emoji">📍</span>
-                      </div>
-                      <span className="phone-tag green">NEW BRANCH</span>
-                      <h4 className="phone-card-title">Now open in Pallikaranai!</h4>
-                      <div className="phone-card-stats">
-                        <div className="stat-item">
-                          <span className="stat-num">2</span>
-                          <span className="stat-desc">Locations</span>
-                        </div>
-                        <div className="stat-item">
-                          <span className="stat-num">Chennai</span>
-                          <span className="stat-desc">Status</span>
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="phone-bottom-btn">
-                      Explore More
-                    </div>
-                    
-                    {/* Duplicate Set for Loop */}
-                    <div className="phone-card dark">
-                      <div className="phone-card-top">
-                        <span className="phone-emoji">🚀</span>
-                      </div>
-                      <span className="phone-tag green">LATEST UPDATE</span>
-                      <h4 className="phone-card-title">New MERN Stack Batch Starting!</h4>
-                      <div className="phone-card-stats">
-                        <div className="stat-item">
-                          <span className="stat-num">25+</span>
-                          <span className="stat-desc">Joined</span>
-                        </div>
-                        <div className="stat-item">
-                          <span className="stat-num">Live</span>
-                          <span className="stat-desc">Status</span>
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="phone-card dark">
-                      <div className="phone-card-top">
-                        <span className="phone-emoji">🎨</span>
-                      </div>
-                      <span className="phone-tag green">WORKSHOP</span>
-                      <h4 className="phone-card-title">Free UI/UX Design Workshop</h4>
-                      <div className="phone-card-stats">
-                        <div className="stat-item">
-                          <span className="stat-num">500+</span>
-                          <span className="stat-desc">Joined</span>
-                        </div>
-                        <div className="stat-item">
-                          <span className="stat-num">Register</span>
-                          <span className="stat-desc">Status</span>
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="phone-card dark main-card">
-                      <div className="phone-card-header">
-                        <span className="phone-tag green">📱 APP DEV</span>
-                        <div className="phone-avatar">
-                          <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=student1" alt="student" />
-                        </div>
-                      </div>
-                      <h4 className="phone-card-title">Mobile Apps <br/><span className="text-green">Built with Flutter</span></h4>
-                      <div className="phone-card-stats">
-                        <div className="stat-item">
-                          <span className="stat-num">10+</span>
-                          <span className="stat-desc">DELIVERED</span>
-                        </div>
-                        <div className="stat-item">
-                          <span className="stat-num">Android/iOS</span>
-                          <span className="stat-desc">PLATFORMS</span>
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="phone-card dark">
-                      <div className="phone-card-top">
-                        <span className="phone-emoji">📍</span>
-                      </div>
-                      <span className="phone-tag green">NEW BRANCH</span>
-                      <h4 className="phone-card-title">Now open in Pallikaranai!</h4>
-                      <div className="phone-card-stats">
-                        <div className="stat-item">
-                          <span className="stat-num">2</span>
-                          <span className="stat-desc">Locations</span>
-                        </div>
-                        <div className="stat-item">
-                          <span className="stat-num">Chennai</span>
-                          <span className="stat-desc">Status</span>
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="phone-bottom-btn">
-                      Explore More
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
+        {/* Left: Chat/Email/Phone | Right: Enquiry Form */}
+                {/* Visual Contact Form Card */}
+        <div className="visual-contact-card">
+          <div className="visual-contact-header">
+            <h2>Get In <span className="text-highlight">Touch</span></h2>
+            <p>Let's discuss your project</p>
           </div>
           
-          <div className="contact__hero-right">
-            <h2>Let's build your <span className="text-green">digital future</span> together</h2>
-            <p className="contact__subheading">
-              Whether you need a product built, a team trained, or a long-term technology partner — 
-              Urbancode Edutech is your answer.
-            </p>
-          </div>
-        </div>
-
-        {/* Left: Chat/Email/Phone | Right: Enquiry Form */}
-        <div className="contact__split">
-          <div className="contact__split-left">
-            {/* Info Grid - Three Cards */}
-            <div className="contact__info-row">
-              <div className="info-card info-card--green float-1">
-                <div className="info-card__icon-wrap-3d">
-                  <img 
-                    src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" 
-                    alt="WhatsApp" 
-                    width="32" 
-                    height="32" 
-                    className="info-card__icon-svg" 
-                  />
-                </div>
-                <div className="info-card__text">
-                  <span className="info-card__label white-text">LET'S TALK!</span>
-                  <h3 className="info-card__value white-text">WhatsApp Chat</h3>
-                </div>
-              </div>
-
-              <div className="info-card info-card--white float-2">
-                <div className="info-card__icon-wrap-3d">
-                  <span role="img" aria-label="email" className="info-card__icon-3d">✉️</span>
-                </div>
-                <div className="info-card__text">
-                  <span className="info-card__label green-text">EMAIL</span>
-                  <h3 className="info-card__value green-text">admin@urbancode.in</h3>
-                </div>
-              </div>
-
-              <div className="info-card info-card--white float-3">
-                <div className="info-card__icon-wrap-3d">
-                  <span role="img" aria-label="phone" className="info-card__icon-3d">📞</span>
-                </div>
-                <div className="info-card__text">
-                  <span className="info-card__label green-text">PHONE</span>
-                  <h3 className="info-card__value dark-text">+91 98787 98797</h3>
-                </div>
-              </div>
-
-              <div className="info-card info-card--white float-2 info-card--details">
-                <div className="info-card__icon-wrap-3d">
-                  <Building2 size={20} className="info-card__icon-lucide" aria-hidden="true" />
-                </div>
-                <div className="info-card__text">
-                  <span className="info-card__label green-text">COMPANY</span>
-                  <h3 className="info-card__value dark-text info-card__value--wrap">
-                    Urbancode Edutech Solutions Pvt Ltd
-                  </h3>
-                  <div className="info-card__divider" />
-                  <div className="info-card__row">
-                    <ReceiptText size={18} className="info-card__icon-lucide subtle" aria-hidden="true" />
-                    <div>
-                      <span className="info-card__label green-text">GST NO</span>
-                      <div className="info-card__gst dark-text">33AADCU726Q1ZR</div>
-                    </div>
-                  </div>
-                </div>
-              </div>
+          <div className="visual-contact-body">
+            <div className="visual-contact-image">
+              <motion.img 
+                src="/contact_envelope_graphic.png" 
+                alt="Get in Touch Graphic" 
+                initial={{ opacity: 0, scale: 0.5, y: 50 }}
+                whileInView={{ opacity: 1, scale: 1, y: 0 }}
+                transition={{ duration: 0.8, type: "spring", bounce: 0.5 }}
+                viewport={{ once: true, margin: "-100px" }}
+                style={{ width: "100%", maxWidth: "450px", objectFit: "contain" }}
+              />
             </div>
-          </div>
-
-          <div className="contact__divider"></div>
-
-          <div className="contact__split-right">
-            {/* Enquiry Form */}
-            <div className="contact__form-box">
-              <form className="contact__form">
-                <div className="form__row">
-                  <div className="form__group">
-                    <label>Name</label>
-                    <input type="text" placeholder="Enter Name" />
-                  </div>
-                  <div className="form__group">
-                    <label>Mail ID</label>
-                    <input type="email" placeholder="Enter Mail ID" />
-                  </div>
+            
+            <div className="visual-contact-form">
+              <form>
+                <div className="form-row-double">
+                  <input type="text" placeholder="Name" />
+                  <input type="email" placeholder="Mail ID" />
                 </div>
-                <div className="form__row">
-                  <div className="form__group">
-                    <label>Mobile No</label>
-                    <input type="tel" placeholder="Enter Mobile No" />
-                  </div>
-                  <div className="form__group">
-                  <label>Interested In</label>
+                <div className="form-row-double">
+                  <input type="tel" placeholder="Mobile No" />
                   <select required defaultValue="">
                     <option value="" disabled>Interested In</option>
                     <option value="mern">MERN Full Stack Course</option>
@@ -302,15 +63,64 @@ const ContactSection = () => {
                     <option value="soft">Software Development</option>
                   </select>
                 </div>
+                <div className="form-row-single">
+                  <textarea placeholder="Message" rows="4"></textarea>
                 </div>
-                <div className="form__group">
-                  <label>Message</label>
-                  <textarea placeholder="Enter Message"></textarea>
-                </div>
-                <button type="submit" className="form__submit">
-                  Send Message →
+                <button type="submit" className="visual-submit-btn">
+                  Send Message
                 </button>
               </form>
+            </div>
+          </div>
+        </div>
+
+        {/* Existing Info Grid - Moved Below the new Visual Form */}
+        <div className="contact__info-row contact-info-bottom">
+          <div className="info-card info-card--green float-1">
+            <div className="info-card__icon-wrap-3d">
+              <img 
+                src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" 
+                alt="WhatsApp" 
+                width="32" 
+                height="32" 
+                className="info-card__icon-svg" 
+              />
+            </div>
+            <div className="info-card__text">
+              <span className="info-card__label white-text">LET'S TALK!</span>
+              <h3 className="info-card__value white-text">WhatsApp Chat</h3>
+            </div>
+          </div>
+
+          <div className="info-card info-card--white float-2">
+            <div className="info-card__icon-wrap-3d">
+              <span role="img" aria-label="email" className="info-card__icon-3d">✉️</span>
+            </div>
+            <div className="info-card__text">
+              <span className="info-card__label green-text">EMAIL</span>
+              <h3 className="info-card__value green-text">admin@urbancode.in</h3>
+            </div>
+          </div>
+
+          <div className="info-card info-card--white float-3">
+            <div className="info-card__icon-wrap-3d">
+              <span role="img" aria-label="phone" className="info-card__icon-3d">📞</span>
+            </div>
+            <div className="info-card__text">
+              <span className="info-card__label green-text">PHONE</span>
+              <h3 className="info-card__value dark-text">+91 98787 98797</h3>
+            </div>
+          </div>
+
+          <div className="info-card info-card--white float-2 info-card--details">
+            <div className="info-card__icon-wrap-3d">
+              <Building2 size={20} className="info-card__icon-lucide" aria-hidden="true" />
+            </div>
+            <div className="info-card__text">
+              <span className="info-card__label green-text">COMPANY</span>
+              <h3 className="info-card__value dark-text info-card__value--wrap">
+                Urbancode Edutech <br /> Solutions Pvt Ltd
+              </h3>
             </div>
           </div>
         </div>
@@ -348,10 +158,7 @@ const ContactSection = () => {
 
         {/* Map / branch details */}
         <div className="form-section-header">
-          <div className="form-badge">
-            SAY HELLO <span className="waving-hand">👋</span>
-          </div>
-          <h2 className="form-heading">Let's get you <span className="text-green">more info</span></h2>
+          <h2 className="form-heading">Let's get you more info</h2>
           <p className="form-subheading">Visit our {BRANCHES[activeBranch].name}</p>
           
           <div className="interactive-map-container">

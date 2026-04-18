@@ -1,16 +1,31 @@
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+/* ── Global font base ── */
+*, *::before, *::after {
+  font-family: var(--sans) !important;
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.6;
 }
+
+
 
 .container {
   padding: 20px;
 }
 
 :root {
-  --text: #212529BF;
-  --text-h: #212529;
+  --text: #0d1f14;
+  --text-h: #000000;
+  --text-muted: #64748b;
+  --text-sub: #94a3b8;
+  --card-bg: #ffffff;
   --bg: #fff;
   --border: #e5e4e7;
   --code-bg: #f4f3ec;
@@ -18,12 +33,23 @@ body {
   --accent-bg: rgba(170, 59, 255, 0.1);
   --accent-border: rgba(170, 59, 255, 0.5);
   --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+  --shadow: rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
 
   --sans: 'Inter', system-ui, -apple-system, sans-serif;
   --heading: 'Inter', system-ui, -apple-system, sans-serif;
   --mono: ui-monospace, Consolas, monospace;
+
+  /* Footer Variables */
+  --footer-bg: #f8fafc;
+  --footer-border: #e2e8f0;
+  --footer-text: #64748b;
+  --footer-title: #0f172a;
+  --footer-copy: #94a3b8;
+  --footer-social-bg: #ffffff;
+  --footer-social-border: #e2e8f0;
+  --footer-social-text: #64748b;
+  --brand-green: #1b7a36;
+  --footer-hover: var(--brand-green);
 
   font: 16px/1.6 var(--sans);
   letter-spacing: -0.01em;
@@ -42,9 +68,12 @@ body {
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
+    --text: #e2e8f0;
+    --text-h: #ffffff;
+    --text-muted: #9ca3af;
+    --text-sub: #cbd5e1;
+    --card-bg: #111827;
+    --bg: #060d0a;
     --border: #2e303a;
     --code-bg: #1f2028;
     --accent: #c084fc;
@@ -60,25 +89,49 @@ body {
   }
 }
 
+/* ── Dark Theme Overrides ── */
+[data-theme="dark"] {
+  --text: #e2e8f0;
+  --text-h: #ffffff;
+  --text-muted: #9ca3af;
+  --text-sub: #cbd5e1;
+  --card-bg: #111827;
+  --bg: #060d0a;
+  --border: #2e303a;
+  --code-bg: #1f2028;
+  --accent: #c084fc;
+  --accent-bg: rgba(192, 132, 252, 0.15);
+  --accent-border: rgba(192, 132, 252, 0.5);
+  --social-bg: rgba(47, 48, 58, 0.5);
+  --shadow: rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
+  
+  --footer-bg: #060d0a; /* Syncing with Hero dark bg */
+  --footer-border: rgba(27, 122, 54, 0.12);
+  --footer-text: #9ca3af;
+  --footer-title: #e0ffe8;
+  --footer-copy: var(--brand-green);
+  --footer-social-bg: #0f1f16;
+  --footer-social-border: rgba(27, 122, 54, 0.2);
+  --footer-social-text: #9ca3af;
+}
+
+[data-theme="dark"] .footer__logo {
+  filter: invert(1) hue-rotate(180deg); /* Makes logo visible while preserving brand colors */
+  opacity: 0.9;
+}
+
+
+
 body {
   margin: 0;
-  background-color: #f0fdf4;
-  background-image: 
-    linear-gradient(to right, rgba(0,0,0,0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(0,0,0,0.03) 1px, transparent 1px),
-    radial-gradient(circle at 50% 0%, rgba(220, 252, 231, 0.8) 0%, rgba(240, 253, 244, 1) 100%);
-  background-size: 40px 40px, 40px 40px, 100% 100%;
+  background-color: var(--bg);
   font-family: 'Inter', sans-serif;
-  color: #212529BF;
+  color: var(--text);
 }
 
 [data-theme="dark"] body {
-  background-color: #064e3b;
-  background-image: 
-    linear-gradient(to right, rgba(255,255,255,0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255,255,255,0.05) 1px, transparent 1px),
-    radial-gradient(circle at 50% 0%, rgba(6, 78, 59, 1) 0%, #022c22 100%);
-  color: #f3f4f6;
+  background-color: var(--bg);
+  color: var(--text);
 }
 
 #root {
@@ -92,28 +145,17 @@ body {
   box-sizing: border-box;
 }
 
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
-}
-
-/* ── Global Heading Theme Animation ── */
+/* ── Global Heading Styles ── */
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--heading);
-  font-weight: 800; /* Unified to 800 as requested */
-  margin: 0 0 8px; /* Standardized heading margin */
-  color: #212529; /* Standardized heading color */
+  font-weight: 600;
+  margin: 0 0 8px;
+  color: var(--text-h);
   line-height: 1.2;
 }
 
-h2 {
-  font-size: 42px; /* Standardized h2 size as per request */
-}
-
-h1 {
-  font-size: 42px; /* Set h1 to match user's requested heading size */
+h1, h2 {
+  font-size: 42px;
 }
 
 p {
@@ -121,7 +163,7 @@ p {
   font-size: 16px; /* Standardized content size */
   font-weight: 400; /* Use standard weight for readability */
   line-height: 1.7;
-  color: #212529BF; /* Standardized content color */
+  color: var(--text); /* Standardized content color */
 }
 
 code,

@@ -69,10 +69,7 @@ const SuccessSection = () => {
     <section className="success" id="success">
       <div className="success__container">
         <div className="success__header">
-          <div className="success__badge">
-            <span className="success__line" />
-            STUDENT SUCCESS
-          </div>
+
           <h2>Success Stories</h2>
           <p className="success__desc">
             Real students, real placements, real salary hikes. Their success is our greatest achievement.
